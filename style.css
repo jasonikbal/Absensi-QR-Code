@@ -1,0 +1,141 @@
+/* style.css – desain premium, dark mode + glassmorphism */
+:root {
+    --bg-primary: #0d0d0d;
+    --bg-card: rgba(255, 255, 255, 0.08);
+    --text-primary: #e0e0e0;
+    --accent: #4e9af1;
+    --accent-hover: #3a7ac9;
+    --success: #4caf50;
+    --error: #f44336;
+    --radius: 12px;
+    --shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+/* Reset & basic layout */
+*,
+*::before,
+*::after { box-sizing: border-box; margin:0; padding:0; }
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.container {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    max-width: 720px;
+    width: 100%;
+    margin: auto;
+}
+
+/* Headings */
+h1, h2 { margin-bottom: 1rem; }
+h1 { font-size: 2rem; text-align: center; }
+h2 { font-size: 1.5rem; margin-top: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+
+/* Forms */
+label { display: block; margin-top: 1.2rem; font-weight: 500; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+input {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 0.4rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+input:focus { 
+    outline: none; 
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 4px rgba(78, 154, 241, 0.2);
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+.btn-primary:hover { 
+    background: var(--accent-hover); 
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* QR section */
+.qr-section { 
+    text-align: center; 
+    margin-top: 2rem; 
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius);
+}
+.qr-image { 
+    width: 250px; 
+    max-width: 100%;
+    height: auto; 
+    border-radius: 8px; 
+    margin: 1rem 0;
+    border: 8px solid white; /* Membuat QR lebih mudah discan */
+}
+code {
+    background: rgba(0,0,0,0.3);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: monospace;
+    color: var(--accent);
+}
+
+/* Table */
+.session-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+.session-table th,
+.session-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.session-table th { 
+    background: rgba(255,255,255,0.05); 
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.session-table tr:hover { background: rgba(255,255,255,0.03); }
+
+/* Result messages */
+.result p { margin-top: 1.5rem; font-weight: 600; text-align: center; padding: 1rem; border-radius: var(--radius); }
+.success { background: rgba(76, 175, 80, 0.1); color: var(--success); border: 1px solid rgba(76, 175, 80, 0.2); }
+.error   { background: rgba(244, 67, 54, 0.1); color: var(--error); border: 1px solid rgba(244, 67, 54, 0.2); }
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container { padding: 1.5rem; }
+    h1 { font-size: 1.5rem; }
+}
